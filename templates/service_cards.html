@@ -1,0 +1,12 @@
+<div class="row g-4">
+  {% for service in services %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card service-card h-100">
+      <div class="card-body p-4">
+        <h3 class="h5">{{ service.title }}</h3>
+        <p class="text-secondary mb-0">{{ service.text }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

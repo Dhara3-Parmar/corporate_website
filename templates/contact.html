@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<header class="page-header"><div class="container"><h1>Contact us</h1></div></header>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-8">
+        {% for message in get_flashed_messages() %}
+        <div class="alert alert-success" role="alert">{{ message }}</div>
+        {% endfor %}
+        <form id="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="d-none" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          {% for field, label, type, min, max in [('name', 'Name', 'text', 2, 80), ('email', 'Email', 'email', 5, 120), ('subject', 'Subject', 'text', 3, 120)] %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ field }}">{{ label }}</label>
+            <input class="form-control {% if errors[field] %}is-invalid{% endif %}" type="{{ type }}" id="{{ field }}"
+                   name="{{ field }}" value="{{ form[field] }}" minlength="{{ min }}" maxlength="{{ max }}" required>
+            <div class="invalid-feedback">{{ errors[field] or 'Please enter a valid ' ~ label|lower ~ '.' }}</div>
+          </div>
+          {% endfor %}
+          <div class="mb-3">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-control {% if errors.message %}is-invalid{% endif %}" id="message" name="message"
+                      rows="5" minlength="10" maxlength="2000" required>{{ form.message }}</textarea>
+            <div class="invalid-feedback">{{ errors.message or 'Please enter at least 10 characters.' }}</div>
+            <div class="form-text"><span id="char-count">0</span> / 2000</div>
+          </div>
+          <button class="btn btn-primary px-4" type="submit">Send message</button>
+        </form>
+      </div>
+      <div class="col-lg-4">
+        <h2 class="h5">Office</h2>
+        <p>{{ company.address }}</p>
+        <p class="mb-1">{{ company.email }}</p>
+        <p>{{ company.phone }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

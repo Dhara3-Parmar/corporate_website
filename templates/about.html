@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<header class="page-header"><div class="container"><h1>About us</h1></div></header>
+<section class="py-5">
+  <div class="container">
+    <p class="lead col-lg-9">{{ company.name }} helps businesses use technology in a simple and dependable way.</p>
+    <div class="row g-4 mt-2">
+      <div class="col-md-4"><h2 class="h5">Our mission</h2><p>To deliver useful software that is easy to run and maintain.</p></div>
+      <div class="col-md-4"><h2 class="h5">Our approach</h2><p>We listen first, plan clearly, and deliver in small, visible steps.</p></div>
+      <div class="col-md-4"><h2 class="h5">Our values</h2><p>Honest communication, careful work and long-term support.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

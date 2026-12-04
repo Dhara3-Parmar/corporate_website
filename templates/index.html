@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1 class="display-5 fw-semibold col-lg-8">{{ company.tagline }}</h1>
+    <p class="lead col-lg-7 my-4">We design, build and support software that helps your business work better.</p>
+    <a class="btn btn-light btn-lg me-2 mb-2" href="{{ url_for('contact') }}">Get in touch</a>
+    <a class="btn btn-outline-light btn-lg mb-2" href="{{ url_for('services') }}">Our services</a>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <h2 class="h3 mb-4">What we do</h2>
+    {% include "service_cards.html" %}
+  </div>
+</section>
+{% endblock %}

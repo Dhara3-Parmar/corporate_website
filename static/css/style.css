@@ -1,0 +1,22 @@
+:root {
+  --brand: #14324a;
+  --accent: #1f5f8b;
+}
+body { color: #243240; line-height: 1.65; }
+.site-nav, .hero { background: var(--brand); }
+.hero { color: #fff; padding: 5.5rem 0; }
+.page-header { background: #f2f5f8; border-bottom: 1px solid #e1e7ed; padding: 3rem 0; }
+.page-header h1 { margin: 0; color: var(--brand); }
+.service-card { border-color: #e1e7ed; border-top: 3px solid var(--accent); }
+.btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand);
+  --bs-btn-active-border-color: var(--brand);
+}
+.site-footer { background: #0f2536; color: #c5d1dc; font-size: .9rem; }
+h1, h2, h3 { color: var(--brand); }
+.hero h1 { color: #fff; }
+.text-secondary { color: #52616f !important; }

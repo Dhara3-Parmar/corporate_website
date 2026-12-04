@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <h1 class="display-4">{{ code }}</h1>
+  <p>{{ text }}</p>
+  <a class="btn btn-primary" href="{{ url_for('contact' if code == 400 else 'home') }}">Go back</a>
+</div>
+{% endblock %}
